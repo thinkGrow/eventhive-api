@@ -1,6 +1,7 @@
 import express, { type Application, type Request, type Response } from "express";
 import errorHandler, { notFoundHandler } from "./middleware/error.middleware";
 import { authRoutes } from "./modules/auth/auth.route";
+import { eventRoutes } from "./modules/event/event.route";
 
 const app: Application = express();
 
@@ -17,7 +18,7 @@ app.get("/", (req: Request, res: Response) => {
 
 // Module routes
 app.use("/api/v1/auth", authRoutes);
-// app.use("/api/v1/events", eventRoutes);
+app.use("/api/v1/events", eventRoutes);
 // app.use("/api/v1/bookings", bookingRoutes);
 
 // No route matched: send a JSON 404
