@@ -3,7 +3,7 @@
 A REST API for an event and ticket booking platform. Organizers create and manage events; attendees browse events, book tickets with automatic seat checks and price calculation, and cancel their bookings.
 
 - **Live API:** https://eventhive-api-zeta.vercel.app
-- **Interview video:** _VIDEO_LINK_HERE_
+- **Interview video:** https://drive.google.com/drive/folders/1fo17V3Ff6-6xlhpO0su1X3xsua0KG-ch?usp=sharing
 
 ---
 
