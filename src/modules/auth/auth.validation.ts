@@ -15,3 +15,8 @@ export const signupSchema = z.object({
     .enum(["attendee", "organizer"], "Role must be attendee or organizer")
     .default("attendee"),
 });
+
+export const loginSchema = z.object({
+  email: z.email("A valid email is required"),
+  password: z.string("Password is required").min(1, "Password is required"),
+});

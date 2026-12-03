@@ -1,6 +1,8 @@
 import bcrypt from "bcrypt";
+import jwt, { type SignOptions } from "jsonwebtoken";
 import { DatabaseError } from "pg";
 import { pool } from "../../config/db";
+import config from "../../config/env";
 import AppError from "../../utils/AppError";
 
 const SALT_ROUNDS = 10;
@@ -34,4 +36,33 @@ const signup = async ({ name, email, password, role }: SignupInput) => {
   }
 };
 
-export const authService = { signup };
+export type LoginInput = {
+  email: string;
+  password: string;
+};
+
+const login = async ({ email, password }: LoginInput) => {
+  const result = await pool.query(
+    `SELECT id, name, email, password, role FROM users WHERE email = $1`,
+    [email],
+  );
+  const user = result.rows[0];
+
+  // Same message for "no such email" and "wrong password",
+  // so nobody can find out which emails are registered
+  const isMatch = user ? await bcrypt.compare(password, user.password) : false;
+  if (!user || !isMatch) {
+    throw new AppError(401, "Invalid email or password");
+  }
+
+  const token = jwt.sign({ id: user.id, role: user.role }, config.jwt_secret, {
+    expiresIn: config.jwt_expires_in as NonNullable<SignOptions["expiresIn"]>,
+  });
+
+  return {
+    token,
+    user: { id: user.id, name: user.name, email: user.email, role: user.role },
+  };
+};
+
+export const authService = { signup, login };
