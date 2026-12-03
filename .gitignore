@@ -4,3 +4,4 @@ dist
 .neon
 .vercel
 .env*
+!.env.example
