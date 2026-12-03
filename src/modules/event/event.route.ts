@@ -1,8 +1,8 @@
 import { Router } from "express";
-import auth from "../../middleware/auth.middleware";
-import validate from "../../middleware/validate.middleware";
-import { eventController } from "./event.controller";
-import { createEventSchema, updateEventSchema } from "./event.validation";
+import auth from "../../middleware/auth.middleware.js";
+import validate from "../../middleware/validate.middleware.js";
+import { eventController } from "./event.controller.js";
+import { createEventSchema, updateEventSchema } from "./event.validation.js";
 
 const router = Router();
 

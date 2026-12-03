@@ -1,7 +1,7 @@
-import { pool } from "../../config/db";
-import AppError from "../../utils/AppError";
-import withTransaction from "../../utils/transaction";
-import type { CreateBookingInput } from "./booking.validation";
+import { pool } from "../../config/db.js";
+import AppError from "../../utils/AppError.js";
+import withTransaction from "../../utils/transaction.js";
+import type { CreateBookingInput } from "./booking.validation.js";
 
 const createBooking = async ({ event_id, tickets_booked }: CreateBookingInput, userId: number) => {
   return withTransaction(async (client) => {

@@ -1,5 +1,5 @@
 import type { PoolClient } from "pg";
-import { pool } from "../config/db";
+import { pool } from "../config/db.js";
 
 // Runs several queries as one unit: either all of them are saved, or none.
 // Use the given client (not pool) for every query inside fn.

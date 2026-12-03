@@ -1,9 +1,9 @@
 import bcrypt from "bcrypt";
 import jwt, { type SignOptions } from "jsonwebtoken";
 import { DatabaseError } from "pg";
-import { pool } from "../../config/db";
-import config from "../../config/env";
-import AppError from "../../utils/AppError";
+import { pool } from "../../config/db.js";
+import config from "../../config/env.js";
+import AppError from "../../utils/AppError.js";
 
 const SALT_ROUNDS = 10;
 const UNIQUE_VIOLATION = "23505"; // Postgres error code for a duplicate value

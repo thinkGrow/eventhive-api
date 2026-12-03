@@ -1,4 +1,4 @@
-import AppError from "./AppError";
+import AppError from "./AppError.js";
 
 // Turns a route param like "5" into the number 5, or throws 400
 const parseId = (value: string | undefined, name = "id"): number => {

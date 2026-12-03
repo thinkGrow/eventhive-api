@@ -1,7 +1,9 @@
+/// <reference path="../types/express.d.ts" />
+// ↑ makes sure every compiler sees the req.user type, even ones that only follow imports
 import type { NextFunction, Request, Response } from "express";
 import jwt from "jsonwebtoken";
-import config from "../config/env";
-import AppError from "../utils/AppError";
+import config from "../config/env.js";
+import AppError from "../utils/AppError.js";
 
 export type Role = "attendee" | "organizer";
 

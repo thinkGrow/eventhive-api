@@ -1,9 +1,14 @@
+import { attachDatabasePool } from "@vercel/functions";
 import { Pool } from "pg";
-import config from "./env";
+import config from "./env.js";
 
 export const pool = new Pool({
   connectionString: config.database_url,
 });
+
+// On Vercel: keeps the function alive long enough to close idle connections cleanly.
+// Does nothing when running locally.
+attachDatabasePool(pool);
 
 export const initDB = async () => {
   await pool.query(`

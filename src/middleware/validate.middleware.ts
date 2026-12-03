@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
 import type { ZodType } from "zod";
-import AppError from "../utils/AppError";
+import AppError from "../utils/AppError.js";
 
 // Give it a schema, get back a middleware that checks req.body against it
 const validate = (schema: ZodType) => {

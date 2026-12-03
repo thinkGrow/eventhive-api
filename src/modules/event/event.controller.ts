@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
-import parseId from "../../utils/parseId";
-import { eventService } from "./event.service";
+import parseId from "../../utils/parseId.js";
+import { eventService } from "./event.service.js";
 
 const createEvent = async (req: Request, res: Response) => {
   // organizer_id comes from the token, never from the body

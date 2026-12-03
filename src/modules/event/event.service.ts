@@ -1,8 +1,8 @@
 import type { PoolClient } from "pg";
-import { pool } from "../../config/db";
-import AppError from "../../utils/AppError";
-import withTransaction from "../../utils/transaction";
-import type { CreateEventInput, UpdateEventInput } from "./event.validation";
+import { pool } from "../../config/db.js";
+import AppError from "../../utils/AppError.js";
+import withTransaction from "../../utils/transaction.js";
+import type { CreateEventInput, UpdateEventInput } from "./event.validation.js";
 
 const createEvent = async (input: CreateEventInput, organizerId: number) => {
   const { title, description, category, date, location, total_seats, price } = input;

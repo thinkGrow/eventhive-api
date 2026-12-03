@@ -1,8 +1,8 @@
 import express, { type Application, type Request, type Response } from "express";
-import errorHandler, { notFoundHandler } from "./middleware/error.middleware";
-import { authRoutes } from "./modules/auth/auth.route";
-import { eventRoutes } from "./modules/event/event.route";
-import { bookingRoutes } from "./modules/booking/booking.route";
+import errorHandler, { notFoundHandler } from "./middleware/error.middleware.js";
+import { authRoutes } from "./modules/auth/auth.route.js";
+import { eventRoutes } from "./modules/event/event.route.js";
+import { bookingRoutes } from "./modules/booking/booking.route.js";
 
 const app: Application = express();
 

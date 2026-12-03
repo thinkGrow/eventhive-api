@@ -1,5 +1,5 @@
 import type { NextFunction, Request, Response } from "express";
-import AppError from "../utils/AppError";
+import AppError from "../utils/AppError.js";
 
 // Express knows this is an error handler because it has 4 parameters
 const errorHandler = (

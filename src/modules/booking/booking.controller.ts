@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
-import parseId from "../../utils/parseId";
-import { bookingService } from "./booking.service";
+import parseId from "../../utils/parseId.js";
+import { bookingService } from "./booking.service.js";
 
 const createBooking = async (req: Request, res: Response) => {
   const booking = await bookingService.createBooking(req.body, req.user!.id);
