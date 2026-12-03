@@ -3,7 +3,6 @@ import parseId from "../../utils/parseId.js";
 import { eventService } from "./event.service.js";
 
 const createEvent = async (req: Request, res: Response) => {
-  // organizer_id comes from the token, never from the body
   const event = await eventService.createEvent(req.body, req.user!.id);
 
   res.status(201).json({

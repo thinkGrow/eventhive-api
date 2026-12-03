@@ -1,14 +1,12 @@
 import type { NextFunction, Request, Response } from "express";
 import AppError from "../utils/AppError.js";
 
-// Express knows this is an error handler because it has 4 parameters
 const errorHandler = (
   err: unknown,
   req: Request,
   res: Response,
   next: NextFunction,
 ) => {
-  // 1. Errors we threw on purpose: throw new AppError(404, "Event not found")
   if (err instanceof AppError) {
     return res.status(err.statusCode).json({
       success: false,
@@ -17,7 +15,6 @@ const errorHandler = (
     });
   }
 
-  // 2. Broken JSON in the request body (thrown by express.json())
   if (err instanceof SyntaxError && "body" in err) {
     return res.status(400).json({
       success: false,
@@ -25,7 +22,6 @@ const errorHandler = (
     });
   }
 
-  // 3. Anything else is a bug or a database problem: log it, hide the details
   console.error(err);
   return res.status(500).json({
     success: false,
@@ -33,7 +29,6 @@ const errorHandler = (
   });
 };
 
-// For URLs that match no route
 export const notFoundHandler = (req: Request, res: Response) => {
   res.status(404).json({
     success: false,

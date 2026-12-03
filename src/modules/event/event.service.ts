@@ -7,7 +7,6 @@ import type { CreateEventInput, UpdateEventInput } from "./event.validation.js";
 const createEvent = async (input: CreateEventInput, organizerId: number) => {
   const { title, description, category, date, location, total_seats, price } = input;
 
-  // available_seats starts equal to total_seats
   const result = await pool.query(
     `INSERT INTO events
        (title, description, category, date, location, total_seats, available_seats, price, organizer_id)
@@ -20,7 +19,6 @@ const createEvent = async (input: CreateEventInput, organizerId: number) => {
 
 const getAllEvents = async (search?: string) => {
   if (search) {
-    // Escape LIKE wildcards so "%" or "_" in the search are matched literally
     const pattern = `%${search.replace(/[\\%_]/g, "\\$&")}%`;
     const result = await pool.query(
       `SELECT * FROM events
@@ -48,7 +46,6 @@ const getEventById = async (id: number) => {
     throw new AppError(404, "Event not found");
   }
 
-  // Shape it like the spec: organizer as a nested object
   return {
     id: row.id,
     title: row.title,
@@ -70,8 +67,6 @@ const getEventById = async (id: number) => {
   };
 };
 
-// Locks the event row until the transaction ends, so a booking can't
-// change its seats at the same moment. 404 if missing, 403 if not the owner.
 const lockOwnedEvent = async (client: PoolClient, eventId: number, userId: number) => {
   const result = await client.query(`SELECT * FROM events WHERE id = $1 FOR UPDATE`, [eventId]);
   const event = result.rows[0];
@@ -88,8 +83,6 @@ const updateEvent = async (eventId: number, userId: number, input: UpdateEventIn
   return withTransaction(async (client) => {
     await lockOwnedEvent(client, eventId, userId);
 
-    // Build "column = $n" only for the fields that were sent.
-    // Column names come from the validated schema keys, never from raw user input.
     const sets: string[] = [];
     const values: unknown[] = [];
     for (const [column, value] of Object.entries(input)) {
@@ -139,7 +132,6 @@ const deleteEvent = async (eventId: number, userId: number) => {
       throw new AppError(400, "Cannot delete an event that has confirmed bookings");
     }
 
-    // Cancelled bookings are removed by ON DELETE CASCADE
     await client.query(`DELETE FROM events WHERE id = $1`, [eventId]);
   });
 };

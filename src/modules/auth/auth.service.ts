@@ -6,7 +6,7 @@ import config from "../../config/env.js";
 import AppError from "../../utils/AppError.js";
 
 const SALT_ROUNDS = 10;
-const UNIQUE_VIOLATION = "23505"; // Postgres error code for a duplicate value
+const UNIQUE_VIOLATION = "23505";
 
 export type SignupInput = {
   name: string;
@@ -19,7 +19,6 @@ const signup = async ({ name, email, password, role }: SignupInput) => {
   const hashedPassword = await bcrypt.hash(password, SALT_ROUNDS);
 
   try {
-    // The password is not in RETURNING, so it can never reach the response
     const result = await pool.query(
       `INSERT INTO users (name, email, password, role)
        VALUES ($1, $2, $3, $4)
@@ -48,8 +47,6 @@ const login = async ({ email, password }: LoginInput) => {
   );
   const user = result.rows[0];
 
-  // Same message for "no such email" and "wrong password",
-  // so nobody can find out which emails are registered
   const isMatch = user ? await bcrypt.compare(password, user.password) : false;
   if (!user || !isMatch) {
     throw new AppError(401, "Invalid email or password");

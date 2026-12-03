@@ -1,6 +1,5 @@
 import { z } from "zod";
 
-// max(255) matches the VARCHAR(255) columns in the users table
 export const signupSchema = z.object({
   name: z
     .string("Name is required")

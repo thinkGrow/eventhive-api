@@ -9,7 +9,6 @@ export default defineConfig({
   bundle: true,
   splitting: false,
   sourcemap: true,
-  // Shim require() so CommonJS dependencies work inside the ESM bundle
   banner: {
     js: `
       import { createRequire } from 'module';

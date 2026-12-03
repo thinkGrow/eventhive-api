@@ -7,7 +7,6 @@ const main = async () => {
   console.log("Database connected, tables ready");
 
   app.listen(config.port, (error) => {
-    // Express 5 passes listen errors (e.g. port already in use) to this callback
     if (error) {
       console.error(`Could not start on port ${config.port}:`, error.message);
       process.exit(1);
